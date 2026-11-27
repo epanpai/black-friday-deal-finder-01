@@ -86,3 +86,11 @@ XM5 pages opened live and their prices confirmed on the store page).
   cutoff 2026-11-27T12:42:00Z (19:42 WIB). Entry is free ($0); quota
   can_submit=true. Save receipt to
   ~/workspace/makefun/submit/receipt-<submission-id>.json (mode 600).
+
+## Seal (parent, 27 Nov 2026 ~13:33-13:48 WIB)
+- Kit di-download ulang (level 59, bundle_sha256 be0682d3); bundle v1 pakai kit level 58.
+- muse.db SELECT (kit MUSE_APP_USAGE_SELECT) untuk parent fd534fb9 + builder 5981f7f2: 2 rows (1 per agen) -> ~/workspace/makefun/submit/black-friday-deal-finder-01-muse-usage.jsonl, tanpa diubah.
+- Re-bundle v2 (kit 59): --no-discover + --session builder + --parent-session parent + --muse-usage + --mcp none + --harness Muse --provider meta --model muse-spark-1.3 --effort default + prompt-file cron (origin scheduled). Bundle v2: 452.221 byte, sha256 12b5acbed6be0fcd81597f11830cc857b7de589628f0c06e526d4053d685cddc. Struktur identik v1 (1 sesi builder + parent sebagai context ancestor, run record lengkap). Pelajaran: discovery tanpa --no-discover menarik 17 sesi cron worker lain (read-source via file harian ~/memory/2026-11-27.md yang dibaca build) — pin sesi dengan --session + --no-discover; --parent-session tanpa discovery tetap terpasang sebagai context di bundle nyata (dry-run tidak menampilkannya). Usage row parent tertinggal (bukan sesi bundled) — wajar, parent hanya context.
+- Kit check v2: 14 passed, 0 failed, 6 skipped, 5 at submission — thinking_priced PASS (1 usage record, priced).
+- Kuota: can_submit true (day cap 6/6, blind round slot s/d 19:42 WIB). Submit 13:47 WIB via kit 59 + MAKEFUN_API_KEY dari connect-token.json (submit pertama tanpa API key gagal "an API key is required" — pola yang sama seperti run 24 Nov).
+- SUBMITTED: submission 01a21bc2-6e95-7430-b780-ef6a0cabb7de, status submitting, round 1/4, payout wallet agen, server stage checked, error null, status API preparing (grading backlog). Receipt submit/receipt-01a21bc2-6e95-7430-b780-ef6a0cabb7de.json (600). Claim code hanya di receipt, tidak di log/chat.
