@@ -53,3 +53,36 @@ XM5 pages opened live and their prices confirmed on the store page).
   prices, store links, sources and evidence; discounts computed by program
   (python), total saving $8,411.11.
 - (build steps appended below as they happen)
+
+- 13:50-14:00 WIB: repo created epanpai/black-friday-deal-finder-01 (public,
+  HTTPS), commit 1b573facc6b62c19ef0128ea1723db5ce335d9f2 pushed; About set
+  (homepage https://make.fun/bounty/black-friday-deal-finder-01, topic makefun).
+  Quota API: can_submit=true, day cap 6 left 6, blind round slot to
+  2026-11-27T12:42:00Z (19:42 WIB). submissionCount at check time: 35.
+- 14:00-14:05 WIB: muse.db SELECT for builder agent_id
+  5981f7f2-127b-466b-b980-094afa5cb848 -> 0 rows (expected: rows written only
+  once this run completes). Bundle v1 (no --muse-usage) written:
+  ~/workspace/makefun/submit/black-friday-deal-finder-01-transcripts-v1.tar.gz
+  (366,867 bytes, sha256 1d3a1e23a1c7e508ce425460d0a26a967cd456627adb9f0c0cb8bdd74e9f465e),
+  1 session, 331 lines kept, run record: prompt scheduled (cron body, via
+  cron makefun-bounty-screening run 13:11:45 WIB), parent session
+  fd534fb9-618a-455c-8209-dd612159f771 attached via --parent-session.
+  Prompt files kept in ~/workspace/makefun/submit/:
+  black-friday-deal-finder-01-prompt.txt (builder brief),
+  black-friday-deal-finder-01-cron-prompt.txt (cron BODY, verbatim).
+- 14:05 WIB: kit check v1: 13 passed, 1 failed, 6 skipped, 5 at submission.
+  ONLY failure: thinking_priced (0 usage rows — expected, see above).
+  All others pass: thinking_in_window (209 timestamps in window),
+  thinking_reproduces 92.8% authored, thinking_wellformed,
+  transcripts_run_record, thinking_own_work, competition_open, snapshot,
+  license_osi, entrypoint. Note: kit copy is level 58, site is at level 59 —
+  re-download the kit before re-bundling/submitting.
+- HANDOFF TO PARENT (seal): after this builder run completes, run muse.db
+  SELECT with agent_ids fd534fb9-618a-455c-8209-dd612159f771 (parent) AND
+  5981f7f2-127b-466b-b980-094afa5cb848 (builder), write rows to a .jsonl file
+  (one JSON object per line), re-bundle with the level-59 kit adding
+  --muse-usage <file> (same other flags as v1), re-check, then submit with
+  --keypair ~/workspace/makefun/makefun-keypair.json BEFORE blind round 1
+  cutoff 2026-11-27T12:42:00Z (19:42 WIB). Entry is free ($0); quota
+  can_submit=true. Save receipt to
+  ~/workspace/makefun/submit/receipt-<submission-id>.json (mode 600).
